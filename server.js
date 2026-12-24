@@ -7,6 +7,7 @@ const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.json({ limit: '35mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')).
 
 app.get('/api/status', (_req, res) => res.json({ configured: Boolean(process.env.OPENAI_API_KEY) }));
 
